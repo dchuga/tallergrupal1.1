@@ -16,4 +16,8 @@ public interface AsistenciaRepository extends JpaRepository<Asistencia, Long> {
     List<Asistencia> buscarEnRango(@Param("clienteId") Long clienteId,
                                    @Param("desde") LocalDateTime desde,
                                    @Param("hasta") LocalDateTime hasta);
+
+    // Unidad 2 - Programación funcional: asistencias desde una fecha, con su cliente (JOIN FETCH)
+    @Query("SELECT a FROM Asistencia a JOIN FETCH a.cliente WHERE a.fechaHoraIngreso >= :desde")
+    List<Asistencia> buscarDesdeConCliente(@Param("desde") LocalDateTime desde);
 }
