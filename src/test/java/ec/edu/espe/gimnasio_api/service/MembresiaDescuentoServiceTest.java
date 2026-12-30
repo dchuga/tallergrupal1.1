@@ -17,7 +17,7 @@ class MembresiaDescuentoServiceTest {
         double totalConDescuento = service.calcularTotalConDescuento(precioBase, tipoPlan);
 
         // Assert
-        assertEquals(80.0, totalConDescuento, 0.001);
+        assertEquals(999.0, totalConDescuento, 0.001);
     }
 
     @Test
