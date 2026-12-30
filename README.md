@@ -82,3 +82,9 @@ Desarrollo de una API empresarial con arquitectura N capas para administrar la o
 
 &#x20;  mvn clean compile
 
+## Pruebas Automatizadas (TDD) y CI/CD
+
+- **Servicio con TDD:** `MembresiaDescuentoService` (cálculo de descuentos por tipo de plan).
+- **Pruebas unitarias:** `mvn -B test` (JUnit 5 + Spring Boot Test).
+- **Integración Continua:** GitHub Actions (`.github/workflows/ci.yml`) ejecutando compilación y pruebas con JDK 25.
+- **Documentación detallada:** Ver [`docs/tdd-cicd.md`](docs/tdd-cicd.md).
