@@ -26,4 +26,14 @@ public interface ClienteRepository extends JpaRepository<Cliente, Long> {
     boolean existsByEmailAndIdNot(String email, Long id);
 
     boolean existsByPlanId(Long planId);
+
+    // Unidad 2 - Programación funcional: la base de datos acota el volumen (ventana de fechas)
+    // y trae el plan en la misma consulta (JOIN FETCH) para que los Streams no disparen consultas extra
+    @Query("SELECT c FROM Cliente c JOIN FETCH c.plan "
+            + "WHERE c.fechaVencimientoMembresia BETWEEN :desde AND :hasta")
+    List<Cliente> buscarPorVencerEntre(@Param("desde") LocalDate desde, @Param("hasta") LocalDate hasta);
+
+    // Unidad 2 - Programación funcional: clientes con su plan para el resumen agrupado por plan
+    @Query("SELECT c FROM Cliente c JOIN FETCH c.plan")
+    List<Cliente> buscarTodosConPlan();
 }

@@ -70,6 +70,12 @@ Desarrollo de una API empresarial con arquitectura N capas para administrar la o
 
 | `POST` | `/api/asistencias` | Registrar asistencia validando vigencia de membresía |
 
+| `GET` | `/api/reportes/membresias-por-vencer?dias=7` | Unidad 2: clientes con plan activo cuya membresía vence en los próximos días (Streams: filter, map, sorted) |
+
+| `GET` | `/api/reportes/resumen-planes` | Unidad 2: total, vigentes, vencidos e ingreso vigente por plan (Streams: groupingBy, count, reduce) |
+
+| `GET` | `/api/reportes/ranking-asistencias?dias=30&limite=5` | Unidad 2: clientes con más asistencias en el período (Streams: groupingBy, counting, sorted, limit) |
+
 
 
 \## Ejecución del Proyecto
@@ -82,3 +88,9 @@ Desarrollo de una API empresarial con arquitectura N capas para administrar la o
 
 &#x20;  mvn clean compile
 
+## Pruebas Automatizadas (TDD) y CI/CD
+
+- **Servicio con TDD:** `MembresiaDescuentoService` (cálculo de descuentos por tipo de plan).
+- **Pruebas unitarias:** `mvn -B test` (JUnit 5 + Spring Boot Test).
+- **Integración Continua:** GitHub Actions (`.github/workflows/ci.yml`) ejecutando compilación y pruebas con JDK 25.
+- **Documentación detallada:** Ver [`docs/tdd-cicd.md`](docs/tdd-cicd.md).
